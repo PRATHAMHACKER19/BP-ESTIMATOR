@@ -1,0 +1,47 @@
+function startEstimation() {
+  document.getElementById("result").innerText = "";
+  document.getElementById("heartContainer").style.display = "block";
+
+  // Wait for 30 seconds before showing result
+  setTimeout(estimateBP, 30000);
+}
+
+function estimateBP() {
+  let age = parseInt(document.getElementById("age").value);
+  let weight = parseFloat(document.getElementById("weight").value);
+  let height = parseFloat(document.getElementById("height").value);
+  let activity = document.getElementById("activity").value;
+  let smoke = document.getElementById("smoke").value;
+  let stress = document.getElementById("stress").value;
+  let family = document.getElementById("family").value;
+
+  // Default BP
+  let systolic = 120;
+  let diastolic = 80;
+
+  // Age effect
+  if (age > 30) systolic += Math.floor((age - 30) / 10) * 5;
+
+  // BMI effect
+  let bmi = weight / ((height/100) ** 2);
+  if (bmi > 25) { systolic += 5; diastolic += 3; }
+
+  // Activity
+  if (activity === "Sedentary") systolic += 7;
+
+  // Smoking/Alcohol
+  if (smoke === "Yes") { systolic += 8; diastolic += 5; }
+
+  // Stress
+  if (stress === "High") { systolic += 10; diastolic += 6; }
+  if (stress === "Medium") { systolic += 5; diastolic += 3; }
+
+  // Family history
+  if (family === "Yes") systolic += 5;
+
+  // Hide heart animation
+  document.getElementById("heartContainer").style.display = "none";
+
+  document.getElementById("result").innerText = 
+    "Estimated BP: " + systolic + "/" + diastolic + " mmHg (approx)";
+}

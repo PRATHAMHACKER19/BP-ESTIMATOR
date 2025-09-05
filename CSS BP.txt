@@ -1,0 +1,99 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  padding: 20px;
+  margin: 0;
+}
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+h2 {
+  color: #333;
+}
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  color: #444;
+  text-align: left;
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+button {
+  width: 100%;
+  background: #4CAF50;
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:hover {
+  background: #45a049;
+}
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+.note {
+  font-size: 13px;
+  margin-top: 15px;
+  color: #555;
+}
+
+/* Heart animation */
+.heart-container {
+  display: none;
+  margin-top: 20px;
+  text-align: center;
+}
+.heart {
+  width: 50px;
+  height: 50px;
+  background-color: red;
+  margin: 0 auto;
+  position: relative;
+  transform: rotate(-45deg);
+  animation: heartbeat 1s infinite;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  width: 50px;
+  height: 50px;
+  background-color: red;
+  border-radius: 50%;
+  position: absolute;
+}
+.heart::before {
+  top: -25px;
+  left: 0;
+}
+.heart::after {
+  left: 25px;
+  top: 0;
+}
+@keyframes heartbeat {
+  0% { transform: scale(1) rotate(-45deg); }
+  25% { transform: scale(1.2) rotate(-45deg); }
+  50% { transform: scale(1) rotate(-45deg); }
+  75% { transform: scale(1.2) rotate(-45deg); }
+  100% { transform: scale(1) rotate(-45deg); }
+}
